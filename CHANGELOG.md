@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Keep backtick runs in command output from closing Markdown receipt fences.
 - Add Node.js, platform, architecture, and shell metadata to receipts.
 - Write receipts for commands that fail to start instead of exiting with an uncaught error.
 - Remove the unused Zod runtime dependency.

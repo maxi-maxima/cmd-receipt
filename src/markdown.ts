@@ -2,6 +2,7 @@ import type { CommandReceipt } from "./types.js";
 
 export function toMarkdown(receipt: CommandReceipt): string {
   const outcome = receipt.exitCode ?? receipt.signal ?? "not started";
+  const fence = fenceFor(receipt.stdoutTail, receipt.stderrTail);
   const lines = [
     "# Command Receipt",
     "",
@@ -33,15 +34,15 @@ export function toMarkdown(receipt: CommandReceipt): string {
   lines.push("");
   lines.push("## Stdout Tail");
   lines.push("");
-  lines.push("```text");
+  lines.push(`${fence}text`);
   lines.push(receipt.stdoutTail.trimEnd());
-  lines.push("```");
+  lines.push(fence);
   lines.push("");
   lines.push("## Stderr Tail");
   lines.push("");
-  lines.push("```text");
+  lines.push(`${fence}text`);
   lines.push(receipt.stderrTail.trimEnd());
-  lines.push("```");
+  lines.push(fence);
   lines.push("");
 
   return lines.join("\n");
@@ -49,4 +50,10 @@ export function toMarkdown(receipt: CommandReceipt): string {
 
 function escapePipes(value: string): string {
   return value.replaceAll("|", "\\|");
+}
+
+function fenceFor(...values: string[]): string {
+  const runs = values.join("\n").match(/`+/g) ?? [];
+  const longest = runs.reduce((length, run) => Math.max(length, run.length), 2);
+  return "`".repeat(longest + 1);
 }

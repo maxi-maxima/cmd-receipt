@@ -35,4 +35,26 @@ describe("toMarkdown", () => {
     expect(markdown).toContain("1 passed");
     expect(markdown).toContain("abc123");
   });
+
+  it("keeps backtick runs inside the output fence", () => {
+    const markdown = toMarkdown({
+      command: ["node", "demo.js"],
+      cwd: "E:/Projects/demo",
+      startedAt: "2026-12-08T00:00:00.000Z",
+      finishedAt: "2026-12-08T00:00:01.000Z",
+      durationMs: 1000,
+      exitCode: 0,
+      signal: null,
+      timedOut: false,
+      stdoutTail: "before\n```\nafter",
+      stderrTail: "",
+      environment: {
+        node: "v20.0.0",
+        platform: "win32",
+        arch: "x64"
+      }
+    });
+
+    expect(markdown).toContain("````text\nbefore\n```\nafter\n````");
+  });
 });
